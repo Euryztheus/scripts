@@ -1,4 +1,33 @@
 #!/usr/bin/env python3
+"""
+heic_jpg_conv.py
+
+Convert HEIC/HEIF to JPG and copy/resize JPG/JPEG files into an output folder (preserves subfolders).
+
+Usage:
+  ./heic_jpg_conv.py INPUT_FOLDER [options]
+
+Output:
+  By default, writes to: ~/Downloads/<INPUT_FOLDER_NAME>/
+
+Arguments:
+  INPUT_FOLDER            Folder containing .heic/.heif and/or .jpg/.jpeg files
+
+Options:
+  --output DIR            Base output directory (default: ~/Downloads)
+  --quality N             JPEG quality 1-100 (default: 90)
+  --strip                 Strip metadata (smaller files)
+  --overwrite             Overwrite existing output files
+  --recursive             Include subfolders
+  --workers N             Parallel workers (default: 4)
+  --max-size WxH          Max resolution (default: 1920x1080). No upscaling.
+
+Examples:
+  ./heic_jpg_conv.py ~/Pictures/Album
+  ./heic_jpg_conv.py ~/Pictures/Album --recursive --max-size 2560x1440 --quality 88 --strip
+  ./heic_jpg_conv.py ~/Pictures/Album --output /tmp/exports --overwrite
+"""
+
 import argparse
 import shutil
 import subprocess
